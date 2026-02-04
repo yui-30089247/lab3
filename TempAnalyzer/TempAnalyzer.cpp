@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <iomanip>
 
 using namespace std;
 
@@ -9,7 +10,7 @@ int main() {
 
     double sum = 0;
     double average = 0;
-    int number;
+    double number;
     int count = 0;
 
     while (inputFile >> number) {
@@ -17,8 +18,10 @@ int main() {
         sum += number;
     }
 
+    inputFile.close();
+
     average = sum / count;
-    cout << "Running TempAnalyzer: " << endl;
-    cout << "Temperatures analyzed for " << number << " days." << endl;
+    cout << "Temperatures analyzed for " << count << " days." << endl;
+    cout << setprecision(1) << fixed;
     cout << "The average temperature was: " << average << endl;
 }
